@@ -12,6 +12,7 @@ export const tools=[
 ['webpj','convert','webp-a-jpg','WebP a JPG','webp-in-jpg','WebP in JPG','Convierte imágenes WebP a JPG con fondo blanco.','Konvertiere WebP-Bilder in JPG mit weißem Hintergrund.'],
 ['gifmake','image','crear-gif','Crear GIF','gif-erstellen','GIF erstellen','Crea una animación GIF a partir de varias imágenes.','Erstelle eine GIF-Animation aus mehreren Bildern.'],
 ['gifcompress','image','comprimir-gif','Comprimir GIF','gif-komprimieren','GIF komprimieren','Reduce las dimensiones de un GIF animado y exporta una nueva versión.','Verkleinere ein animiertes GIF und exportiere eine neue Version.'],
+['heic','convert','heic-a-jpg','HEIC a JPG','heic-in-jpg','HEIC in JPG','Convierte fotos HEIC o HEIF de iPhone a JPG sin subir archivos.','Konvertiere HEIC- und HEIF-Fotos vom iPhone lokal in JPG.'],
 ['webpp','convert','webp-a-png','WebP a PNG','webp-in-png','WebP in PNG','Convierte imágenes WebP a PNG conservando la transparencia.','Konvertiere WebP in PNG mit Transparenz.']
 ];
 export const cats={
