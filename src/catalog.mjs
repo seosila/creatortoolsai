@@ -16,8 +16,8 @@ export const tools=[
 ['webpp','convert','webp-a-png','WebP a PNG','webp-in-png','WebP in PNG','Convierte imágenes WebP a PNG conservando la transparencia.','Konvertiere WebP in PNG mit Transparenz.']
 ];
 export const cats={
-image:['herramientas-de-imagen','Imágenes','bildwerkzeuge','Bildwerkzeuge','◈','#7654eb'],
-text:['herramientas-de-texto','Texto y fuentes','textwerkzeuge','Text und Schrift','Aa','#c52b70'],
-convert:['convertidores','Convertidores','konverter','Konverter','⇄','#087e72'],
-color:['herramientas-de-color','Colores','farbwerkzeuge','Farbwerkzeuge','◉','#2469c8']
+image:['herramientas-de-imagen','Imágenes','bildwerkzeuge','Bildwerkzeuge','◈','#176c77'],
+text:['herramientas-de-texto','Texto y fuentes','textwerkzeuge','Text und Schrift','Aa','#b44854'],
+convert:['convertidores','Convertidores','konverter','Konverter','⇄','#35734e'],
+color:['herramientas-de-color','Colores','farbwerkzeuge','Farbwerkzeuge','◉','#97571b']
 };
