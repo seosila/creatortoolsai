@@ -2,7 +2,7 @@ import {info,contactForm} from './info.mjs';
 import {mkdir,writeFile,cp,rm} from 'node:fs/promises';
 import {guidance} from './content.mjs';
 import {tools,cats} from './catalog.mjs';
-const formId=(process.env.CREATORTOOLSAI_FORMSPREE_ID||'').trim();if(formId&&!/^[a-z0-9]+$/i.test(formId))throw Error('Invalid Formspree ID');
+const formId=(process.env.CREATORTOOLSAI_FORMSPREE_ID??'xjyryaoz').trim();if(formId&&!/^[a-z0-9]+$/i.test(formId))throw Error('Invalid Formspree ID');
 const origin='https://creatortoolsai.com',langs=['es','de'],pages=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prefix=l=>l==='es'?'/':'/de/';
