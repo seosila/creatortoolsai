@@ -1,25 +1,25 @@
-const photo=(kind='normal')=>`<svg viewBox="0 0 100 76" aria-hidden="true"><rect width="100" height="76" rx="6" fill="#b4d9ff"/><circle cx="77" cy="19" r="10" fill="#ffcc5e"/><path d="M0 64L28 25 52 55 68 36 100 67V76H0" fill="#786be0"/><path d="M0 69L32 46 61 66 83 48 100 64V76H0" fill="#22a891"/>${kind==='grid'?'<path d="M33 0V76M66 0V76M0 38H100" stroke="white" stroke-width="3"/>':kind==='crop'?'<rect x="22" y="12" width="57" height="52" fill="none" stroke="white" stroke-width="3" stroke-dasharray="5 3"/>':''}</svg>`;
+const photo=(name,kind='')=>`<span class="photo-frame ${kind}"><img src="/photos/${name}.webp" alt="" width="480" height="360" loading="lazy" decoding="async"></span>`;
 const text=(s)=>`<span class="demo-text">${s}</span>`;
 const file=(s)=>`<span class="demo-file">${s}</span>`;
 const colors=(a,b)=>`<span class="demo-colors"><i style="background:${a}"></i><i style="background:${b}"></i></span>`;
 const demos={
- invisible:()=>[text('A · B'),text('A　 B')],
- fonts:()=>[text('Hola!'),text('𝓗𝓸𝓵𝓪!')],
- compress:()=>[photo()+text('5 MB'),photo()+text('500 KB')],
- resize:()=>[photo()+text('1920 × 1080'),'<span class="demo-small">'+photo()+'</span>'+text('960 × 540')],
- crop:()=>[photo('crop'),'<span class="demo-small">'+photo()+'</span>'],
- split:()=>[photo(),photo('grid')],
- pixel:()=>[photo(),'<span class="demo-pixel">'+Array.from({length:24},(_,i)=>'<i style="background:'+['#b4d9ff','#ffcc5e','#786be0','#22a891'][i<6?0:i===7?1:i<16?2:3]+'"></i>').join('')+'</span>'],
- circle:()=>[photo(),'<span class="demo-circle">'+photo()+'</span>'],
- rgb:()=>[text('RGB 118, 84, 235'),'<span class="demo-swatch" style="background:#7654eb"></span>'+text('#7654EB')],
- mix:()=>[colors('#7654eb','#ec4899'),'<span class="demo-swatch" style="background:#b14ebf"></span>'+text('#B14EBF')],
- webpj:()=>[file('WEBP'),file('JPG')],
- webpp:()=>[file('WEBP'),file('PNG')],
- heic:()=>[file('HEIC'),file('JPG')],
- gifmake:()=>[file('1 · 2 · 3'),file('GIF ▶')],
- gifcompress:()=>[file('GIF 800px'),file('GIF 400px')]
+ invisible:()=>[photo('portrait')+text('A · B'),photo('portrait')+text('A　 B')],
+ fonts:()=>[photo('portrait')+text('Hola!'),photo('portrait')+text('𝓗𝓸𝓵𝓪!')],
+ compress:()=>[photo('beach')+text('5 MB'),photo('beach')+text('500 KB')],
+ resize:()=>[photo('dog')+text('1920 × 1080'),photo('dog','smaller')+text('960 × 540')],
+ crop:()=>[photo('beach','crop-guide'),photo('beach','cropped')],
+ split:()=>[photo('beach'),photo('beach','split-photo')],
+ pixel:()=>[photo('portrait'),photo('portrait-pixel')],
+ circle:()=>[photo('portrait'),photo('portrait','round-photo')],
+ rgb:()=>[photo('studio')+text('RGB 118, 84, 235'),photo('studio')+text('#7654EB')],
+ mix:()=>[photo('studio')+colors('#7654eb','#ec4899'),photo('studio')+'<span class="demo-swatch" style="background:#b14ebf"></span>'],
+ webpj:()=>[photo('dog')+file('WEBP'),photo('dog')+file('JPG')],
+ webpp:()=>[photo('studio')+file('WEBP'),photo('studio')+file('PNG')],
+ heic:()=>[photo('beach')+file('HEIC'),photo('beach')+file('JPG')],
+ gifmake:()=>[photo('dog')+file('1 · 2 · 3'),photo('dog')+file('GIF ▶')],
+ gifcompress:()=>[photo('dog')+file('GIF 800px'),photo('dog','smaller')+file('GIF 400px')]
 };
-export function preview(id,l){let [a,b]=demos[id]();if(id==='fonts'&&l==='de'){a=text('Hallo!');b=text('𝓗𝓪𝓵𝓵𝓸!')}return `<div class="preview" aria-hidden="true"><div class="demo-side">${a}<small>${l==='es'?'Antes':'Vorher'}</small></div><span class="demo-arrow">→</span><div class="demo-side">${b}<small>${l==='es'?'Después':'Nachher'}</small></div></div>`;}
+export function preview(id,l){let [a,b]=demos[id]();if(id==='fonts'&&l==='de'){a=photo('portrait')+text('Hallo!');b=photo('portrait')+text('𝓗𝓪𝓵𝓵𝓸!')}return `<div class="preview" aria-hidden="true"><div class="demo-side">${a}<small>${l==='es'?'Antes':'Vorher'}</small></div><span class="demo-arrow">→</span><div class="demo-side">${b}<small>${l==='es'?'Después':'Nachher'}</small></div></div>`;}
 export const uses={
  invisible:['Separar líneas en biografías y textos cortos sin añadir símbolos visibles.','Zeilen in Biografien und kurzen Texten ohne sichtbare Symbole trennen.'],
  fonts:['Personaliza nombres, títulos y biografías de Instagram; conserva texto normal para facilitar la accesibilidad.','Gestalte Namen, Überschriften und Instagram-Biografien; nutze für barrierefreie Inhalte weiterhin normalen Text.'],
