@@ -10,6 +10,8 @@ export const tools=[
 ['rgb','color','rgb-a-hex','RGB a HEX','rgb-in-hex','RGB in HEX','Convierte valores RGB en un código hexadecimal.','Wandle RGB-Werte in einen Hex-Farbcode um.'],
 ['mix','color','mezclar-colores','Mezclar colores','farben-mischen','Farben mischen','Combina dos colores y copia el código del resultado.','Mische zwei Farben und kopiere den resultierenden Farbcode.'],
 ['webpj','convert','webp-a-jpg','WebP a JPG','webp-in-jpg','WebP in JPG','Convierte imágenes WebP a JPG con fondo blanco.','Konvertiere WebP-Bilder in JPG mit weißem Hintergrund.'],
+['gifmake','image','crear-gif','Crear GIF','gif-erstellen','GIF erstellen','Crea una animación GIF a partir de varias imágenes.','Erstelle eine GIF-Animation aus mehreren Bildern.'],
+['gifcompress','image','comprimir-gif','Comprimir GIF','gif-komprimieren','GIF komprimieren','Reduce las dimensiones de un GIF animado y exporta una nueva versión.','Verkleinere ein animiertes GIF und exportiere eine neue Version.'],
 ['webpp','convert','webp-a-png','WebP a PNG','webp-in-png','WebP in PNG','Convierte imágenes WebP a PNG conservando la transparencia.','Konvertiere WebP in PNG mit Transparenz.']
 ];
 export const cats={
