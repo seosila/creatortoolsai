@@ -2,27 +2,31 @@ const photo=(name,kind='')=>`<span class="photo-frame ${kind}"><img src="/photos
 const text=(s)=>`<span class="demo-text">${s}</span>`;
 const file=(s)=>`<span class="demo-file">${s}</span>`;
 const colors=(a,b)=>`<span class="demo-colors"><i style="background:${a}"></i><i style="background:${b}"></i></span>`;
-const textPanel=(html)=>`<span class="text-example">${html}</span>`;
+const textPanel=(html)=>`<span class="text-example"><span class="editor-top"><i></i><i></i><i></i></span><span class="editor-content">${html}</span></span>`;
+const bio=(lines,after=false)=>textPanel(lines.map((line,i)=>`<span class="bio-line">${line}</span>${after&&i===0?'<span class="blank-line">&#12644;</span>':''}`).join(''));
+const fontDemo=(after,l)=>textPanel(after?(l==='de'?'<strong>𝓗𝓪𝓵𝓵𝓸</strong><span>𝗠𝗲𝗶𝗻 𝗦𝘁𝗶𝗹</span>':'<strong>𝓗𝓸𝓵𝓪</strong><span>𝗠𝗶 𝗲𝘀𝘁𝗶𝗹𝗼</span>'):(l==='de'?'<strong>Hallo</strong><span>Mein Stil</span>':'<strong>Hola</strong><span>Mi estilo</span>'));
+const rgbDemo=(after)=>`<span class="palette-card"><span class="palette-sample violet"></span>${after?'<b>#7654EB</b>':'<span class="rgb-bars"><i>R 118</i><i>G 84</i><i>B 235</i></span>'}</span>`;
+const mixDemo=(after)=>`<span class="palette-card ${after?'mixed':'mix-input'}">${after?'<span class="paint-result"></span><b>#B14EBF</b>':'<span class="paint-pair"><i></i><i></i><b>+</b></span><small>50% + 50%</small>'}</span>`;
 const asset=(name,kind='')=>`<span class="photo-frame ${kind}"><img src="/photos/${name}" alt="" width="480" height="360" loading="lazy" decoding="async"></span>`;
 const sizeLabel=(n)=>`<span class="size-label">${n} KB</span>`;
 const demos={
- invisible:()=>[textPanel('Viajes<br>Fotos<br>Mi mundo'),textPanel('Viajes<br><span class="blank-line">&nbsp;</span>Fotos<br>Mi mundo')],
- fonts:()=>[textPanel('Hola mundo<br><span>Mi estilo</span>'),textPanel('𝓗𝓸𝓵𝓪 𝓶𝓾𝓷𝓭𝓸<br><span>𝗠𝗶 𝗲𝘀𝘁𝗶𝗹𝗼</span>')],
+ invisible:()=>[bio(['Viajes','Fotos','Mi mundo']),bio(['Viajes','Fotos','Mi mundo'],true)],
+ fonts:()=>[fontDemo(false,'es'),fontDemo(true,'es')],
  compress:()=>[asset('beach-original.jpg')+sizeLabel(86),asset('beach-compressed.jpg')+sizeLabel(21)],
  resize:()=>[photo('dog')+text('1920 × 1080'),photo('dog','smaller')+text('960 × 540')],
  crop:()=>[photo('beach','crop-guide'),photo('beach','cropped')],
  split:()=>[photo('beach'),photo('beach','split-photo')],
  pixel:()=>[photo('portrait'),photo('portrait-pixel')],
  circle:()=>[photo('portrait'),photo('portrait','round-photo')],
- rgb:()=>['<span class="color-chip" style="background:#7654eb"></span>'+text('RGB 118, 84, 235'),'<span class="color-chip" style="background:#7654eb"></span>'+text('#7654EB')],
- mix:()=>['<span class="mix-chips"><i style="background:#7654eb"></i><b>+</b><i style="background:#ec4899"></i></span>', '<span class="color-chip" style="background:#b14ebf"></span>'+text('#B14EBF')],
+ rgb:()=>[rgbDemo(false),rgbDemo(true)],
+ mix:()=>[mixDemo(false),mixDemo(true)],
  webpj:()=>[photo('dog')+file('WEBP'),photo('dog')+file('JPG')],
  webpp:()=>[photo('studio')+file('WEBP'),photo('studio')+file('PNG')],
  heic:()=>[photo('beach')+file('HEIC'),photo('beach')+file('JPG')],
  gifmake:()=>['<span class="frame-stack">'+photo('dog-frame1')+photo('dog-frame2')+photo('dog-frame3')+'</span>'+file('1 · 2 · 3'),asset('dog-motion.gif','animated-example')+file('GIF ▶')],
  gifcompress:()=>[photo('dog')+file('GIF 800px'),photo('dog','smaller')+file('GIF 400px')]
 };
-export function preview(id,l){let [a,b]=demos[id]();if(id==='fonts'&&l==='de'){a=textPanel('Hallo Welt<br><span>Mein Stil</span>');b=textPanel('𝓗𝓪𝓵𝓵𝓸 𝓦𝓮𝓵𝓽<br><span>𝗠𝗲𝗶𝗻 𝗦𝘁𝗶𝗹</span>')}if(id==='invisible'&&l==='de'){a=textPanel('Reisen<br>Fotos<br>Meine Welt');b=textPanel('Reisen<br><span class="blank-line">&nbsp;</span>Fotos<br>Meine Welt')}return `<div class="preview" aria-hidden="true"><div class="demo-side">${a}<small>${l==='es'?'Antes':'Vorher'}</small></div><span class="demo-arrow">→</span><div class="demo-side">${b}<small>${l==='es'?'Después':'Nachher'}</small></div></div>`;}
+export function preview(id,l){let [a,b]=demos[id]();if(l==='de'&&id==='fonts'){a=fontDemo(false,l);b=fontDemo(true,l)}if(l==='de'&&id==='invisible'){a=bio(['Reisen','Fotos','Meine Welt']);b=bio(['Reisen','Fotos','Meine Welt'],true)}return `<div class="preview preview-${id}" aria-hidden="true"><div class="demo-side">${a}<small>${l==='es'?'Antes':'Vorher'}</small></div><span class="demo-arrow">→</span><div class="demo-side">${b}<small>${l==='es'?'Después':'Nachher'}</small></div></div>`;}
 export const uses={
  invisible:['Separar líneas en biografías y textos cortos sin añadir símbolos visibles.','Zeilen in Biografien und kurzen Texten ohne sichtbare Symbole trennen.'],
  fonts:['Personaliza nombres, títulos y biografías de Instagram; conserva texto normal para facilitar la accesibilidad.','Gestalte Namen, Überschriften und Instagram-Biografien; nutze für barrierefreie Inhalte weiterhin normalen Text.'],
