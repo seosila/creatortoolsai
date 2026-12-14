@@ -20,3 +20,20 @@ test('all 50 pages have reciprocal hreflang, correct canonical and sitemap cover
  const s=readFileSync(p,'utf8');assert.equal((s.match(/class="toolcard"/g)||[]).length,15);assert.equal((s.match(/class="free-badge"/g)||[]).length,15);assert.match(s,/class="platforms"/);
  }
 });
+test('SEO metadata, localized image descriptions, social preview and schemas on all indexable pages',()=>{
+ const titles=new Set(),descriptions=new Set();
+ for(const p of pages){
+  const s=readFileSync('dist/'+p,'utf8'),title=s.match(/<title>(.*?)<\/title>/)[1],description=s.match(/name="description" content="([^"]+)"/)[1];
+  assert(!titles.has(title),title);assert(!descriptions.has(description),description);titles.add(title);descriptions.add(description);
+  assert.equal((s.match(/<h1(?:\s|>)/g)||[]).length,1,p);
+  for(const img of s.matchAll(/<img\b[^>]*>/g)){assert.match(img[0],/alt="[^"]+"/,p);const src=img[0].match(/src="([^"]+)"/)[1];assert(existsSync('dist'+src),src);}
+  assert.match(s,/name="twitter:card" content="summary_large_image"/);
+  assert.match(s,/property="og:image" content="https:\/\/creatortoolsai.com\/photos\/social-preview.jpg"/);
+  const schema=JSON.parse(s.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+  const nodes=schema['@graph'];assert(nodes.some(n=>n['@type']==='WebSite'));
+  if(s.includes('data-tool=')){assert(nodes.some(n=>n['@type']==='WebApplication'&&n.offers.price===0));assert(nodes.some(n=>n['@type']==='BreadcrumbList'));}
+  if(p==='index.html'||p==='de/index.html'){assert(nodes.some(n=>n['@type']==='ItemList'&&n.numberOfItems===15));}
+ }
+ assert(existsSync('dist/photos/social-preview.jpg'));
+ for(const path of ['dist/404.html','dist/de/404.html']){assert.match(readFileSync(path,'utf8'),/name="robots" content="noindex"/);}
+});
