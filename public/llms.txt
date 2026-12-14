@@ -1,0 +1,53 @@
+# CreatorToolsAI
+
+> Free browser-based creative tools in Spanish and German for image editing, text formatting, file conversion, GIFs and color utilities.
+
+Tools are designed for creators, social media users and designers. Use the individual tool pages for supported formats, instructions and limitations.
+
+## Español
+
+- [Herramientas creativas gratis y online.](https://creatortoolsai.com/): Edita imágenes, crea GIF, convierte WebP y HEIC, genera letras para Instagram y mezcla colores con 15 herramientas online gratis. Sin registro.
+- [Imágenes](https://creatortoolsai.com/herramientas-de-imagen/): Comprime, recorta, divide, redimensiona y pixela fotos o crea GIF con herramientas gratuitas. Edita imágenes en tu navegador sin registro.
+- [Texto y fuentes](https://creatortoolsai.com/herramientas-de-texto/): Copia caracteres invisibles y genera letras Unicode para Instagram, biografías y publicaciones. Personaliza tus textos sin instalar programas.
+- [Convertidores](https://creatortoolsai.com/convertidores/): Convierte imágenes WebP a JPG o PNG y fotos HEIC a JPG. Elige el formato que necesitas y descarga el resultado sin subir tus fotos.
+- [Colores](https://creatortoolsai.com/herramientas-de-color/): Convierte RGB a HEX, mezcla dos colores y copia el código del resultado. Encuentra tonos para tus diseños, proyectos web y publicaciones.
+- [Texto invisible](https://creatortoolsai.com/texto-invisible/): Copia caracteres invisibles para separar líneas, crear espacios en biografías y dar formato a textos. Elige el tipo y la cantidad sin registrarte.
+- [Letras para Instagram](https://creatortoolsai.com/letras-para-instagram/): Convierte tu texto en letras bonitas para Instagram, biografías y publicaciones. Copia estilos Unicode como cursiva o negrita sin registrarte.
+- [Comprimir imagen](https://creatortoolsai.com/comprimir-imagen/): Reduce el peso de tus imágenes con un control de calidad JPG y descarga el resultado. Compara los tamaños antes y después sin subir tus fotos.
+- [Redimensionar imagen](https://creatortoolsai.com/redimensionar-imagen/): Cambia el ancho y la altura de una imagen en píxeles para redes sociales, tiendas y páginas web. Descarga el resultado gratis y sin registro.
+- [Recortar imagen](https://creatortoolsai.com/recortar-imagen/): Recorta una foto por coordenadas y tamaño, comprueba el resultado en la vista previa y descarga la imagen. Todo desde tu navegador sin registro.
+- [Dividir imagen](https://creatortoolsai.com/dividir-imagen/): Divide una imagen en filas y columnas para crear mosaicos, collages o carruseles. Descarga las piezas en PNG sin subir la foto a un servidor.
+- [Pixelar imagen](https://creatortoolsai.com/pixelar-imagen/): Aplica un efecto mosaico a una imagen y ajusta el tamaño de los bloques. Crea un estilo pixelado y descarga la foto editada sin registrarte.
+- [Recortar imagen en círculo](https://creatortoolsai.com/recortar-imagen-en-circulo/): Recorta una foto en círculo y descárgala en PNG con esquinas transparentes. Crea un avatar o una imagen de perfil gratis en tu navegador.
+- [RGB a HEX](https://creatortoolsai.com/rgb-a-hex/): Introduce los valores rojo, verde y azul de 0 a 255 y convierte RGB en HEX. Consulta la muestra y copia el código hexadecimal para CSS o diseño.
+- [Mezclar colores](https://creatortoolsai.com/mezclar-colores/): Combina dos colores, ajusta la proporción de mezcla y copia el código HEX resultante. Explora nuevos tonos para tus diseños sin registrarte.
+- [WebP a JPG](https://creatortoolsai.com/webp-a-jpg/): Convierte una imagen WebP a JPG con fondo blanco para compartirla o abrirla en otras aplicaciones. Descarga el archivo sin registro ni subida.
+- [Crear GIF](https://creatortoolsai.com/crear-gif/): Crea un GIF animado a partir de varias imágenes. Ajusta la duración de los fotogramas y descarga tu animación directamente en el navegador.
+- [Comprimir GIF](https://creatortoolsai.com/comprimir-gif/): Reduce las dimensiones de un GIF animado y compara el peso de la nueva versión. Descarga el resultado gratis en un navegador compatible.
+- [HEIC a JPG](https://creatortoolsai.com/heic-a-jpg/): Convierte fotos HEIC o HEIF del iPhone a JPG. Ajusta la calidad y descarga una imagen compatible con más dispositivos sin subir tus archivos.
+- [WebP a PNG](https://creatortoolsai.com/webp-a-png/): Convierte una imagen WebP a PNG y conserva la transparencia del fotograma. Descarga el archivo directamente desde tu navegador sin registrarte.
+- [Sobre CreatorToolsAI](https://creatortoolsai.com/sobre-nosotros/): Herramientas gratuitas para el trabajo creativo cotidiano.
+
+## Deutsch
+
+- [Kostenlose Online-Tools für kreative Projekte.](https://creatortoolsai.com/de/): Bearbeite Bilder, erstelle GIFs, konvertiere WebP und HEIC, gestalte Instagram-Schriften und mische Farben. 15 kostenlose Tools ohne Anmeldung.
+- [Bildwerkzeuge](https://creatortoolsai.com/de/bildwerkzeuge/): Komprimiere, schneide, teile, skaliere und verpixele Bilder oder erstelle GIFs. Kostenlose Bildwerkzeuge direkt im Browser ohne Anmeldung.
+- [Text und Schrift](https://creatortoolsai.com/de/textwerkzeuge/): Kopiere unsichtbare Zeichen und erstelle Unicode-Schriftstile für Instagram, Bios und Beiträge. Gestalte Texte kostenlos ohne Installation.
+- [Konverter](https://creatortoolsai.com/de/konverter/): Konvertiere WebP in JPG oder PNG und HEIC-Fotos in JPG. Wandle Bildformate kostenlos direkt im Browser um und lade das Ergebnis herunter.
+- [Farbwerkzeuge](https://creatortoolsai.com/de/farbwerkzeuge/): Rechne RGB in HEX um, mische zwei Farben und kopiere den Farbcode. Finde passende Farbtöne für deine Designs, Websites und Beiträge.
+- [Unsichtbares Zeichen](https://creatortoolsai.com/de/unsichtbares-zeichen/): Kopiere unsichtbare Zeichen für Abstände, Instagram-Bios und Texte. Wähle Zeichentyp und Anzahl direkt im Browser – kostenlos und ohne Anmeldung.
+- [Instagram Schrift Generator](https://creatortoolsai.com/de/instagram-schrift-generator/): Erstelle besondere Instagram-Schriften für Bios, Namen und Beiträge. Kopiere Unicode-Stile wie Schreibschrift oder Fettschrift direkt im Browser.
+- [Bilder komprimieren](https://creatortoolsai.com/de/bilder-komprimieren/): Verkleinere die Dateigröße deiner Bilder mit einstellbarer JPG-Qualität. Vergleiche Original und Ergebnis direkt im Browser, ohne Upload.
+- [Bildgröße ändern](https://creatortoolsai.com/de/bildgroesse-aendern/): Ändere die Breite und Höhe eines Bildes in Pixeln für Social Media, Shops oder Websites. Exportiere das Ergebnis kostenlos und ohne Anmeldung.
+- [Bild zuschneiden](https://creatortoolsai.com/de/bild-zuschneiden/): Wähle Position und Größe des Bildausschnitts, prüfe die Vorschau und lade dein zugeschnittenes Bild herunter. Kostenlos direkt im Browser.
+- [Bild teilen](https://creatortoolsai.com/de/bild-teilen/): Teile ein Bild in Zeilen und Spalten für Raster, Collagen oder Karussells. Lade die einzelnen Teile als PNG direkt aus deinem Browser herunter.
+- [Bild verpixeln](https://creatortoolsai.com/de/bild-verpixeln/): Verwandle ein Bild in ein Pixelmosaik und stelle die Blockgröße ein. Lade das bearbeitete Foto kostenlos und ohne Anmeldung herunter.
+- [Bild rund zuschneiden](https://creatortoolsai.com/de/bild-rund-zuschneiden/): Schneide ein Foto rund zu und lade es als PNG mit transparenten Ecken herunter. Erstelle kostenlos Avatare und Profilbilder direkt im Browser.
+- [RGB in HEX](https://creatortoolsai.com/de/rgb-in-hex/): Rechne RGB-Werte von 0 bis 255 in einen Hex-Farbcode um. Prüfe die Farbvorschau und kopiere den Code für CSS und Design kostenlos.
+- [Farben mischen](https://creatortoolsai.com/de/farben-mischen/): Mische zwei RGB-Farben mit einem einstellbaren Mischverhältnis. Sieh dir den neuen Farbton an und kopiere den HEX-Code für deine Designs.
+- [WebP in JPG](https://creatortoolsai.com/de/webp-in-jpg/): Konvertiere WebP-Bilder in JPG mit weißem Hintergrund für andere Anwendungen. Lade die Datei kostenlos herunter, ohne sie hochzuladen.
+- [GIF erstellen](https://creatortoolsai.com/de/gif-erstellen/): Erstelle eine GIF-Animation aus mehreren Bildern, passe die Anzeigedauer der Einzelbilder an und lade dein GIF kostenlos im Browser herunter.
+- [GIF komprimieren](https://creatortoolsai.com/de/gif-komprimieren/): Verkleinere die Abmessungen einer GIF-Animation und vergleiche die Dateigrößen. Lade die neue Version in einem kompatiblen Browser kostenlos herunter.
+- [HEIC in JPG](https://creatortoolsai.com/de/heic-in-jpg/): Wandle iPhone-Fotos im HEIC- oder HEIF-Format in JPG um. Stelle die Qualität ein und lade kompatible Bilder direkt im Browser herunter.
+- [WebP in PNG](https://creatortoolsai.com/de/webp-in-png/): Wandle WebP in PNG um und erhalte die Transparenz des konvertierten Einzelbilds. Lade die Datei direkt im Browser kostenlos herunter.
+- [Über CreatorToolsAI](https://creatortoolsai.com/de/ueber-uns/): Kostenlose Werkzeuge für den kreativen Alltag.
