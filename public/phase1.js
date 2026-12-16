@@ -46,7 +46,7 @@ export function safeSvg(source){
  return root;
 }
 export function mountPhase1(w,t,tr,el,field,btn,msg,number,copy){
- const label=(s,e)=>{e.setAttribute('aria-label',s);return e};
+ const label=(e,s)=>{e.setAttribute('aria-label',s);return e};
  const dl=(blob,name)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};
  const canvas=()=>document.createElement('canvas'), toBlob=(c,type,quality)=>new Promise((resolve,reject)=>c.toBlob(b=>b&&b.type===type?resolve(b):reject(Error(tr('No se pudo exportar','Export fehlgeschlagen'))),type,quality));
  const cap=(width,height)=>{if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1||width*height>16000000||width>8192||height>8192)throw Error(tr('Dimensiones no admitidas (máx. 16 MP, 8192 px)','Nicht unterstützte Abmessungen (max. 16 MP, 8192 px)'))};
