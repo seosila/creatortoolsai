@@ -37,3 +37,5 @@ test('SEO metadata, localized image descriptions, social preview and schemas on 
  assert(existsSync('dist/photos/social-preview.jpg'));
  for(const path of ['dist/404.html','dist/de/404.html']){assert.match(readFileSync(path,'utf8'),/name="robots" content="noindex"/);}
 });
+
+test('versioned application scripts exist and use versioned imports',()=>{const html=readFileSync('dist/index.html','utf8');const path=html.match(/<script type="module" src="(\/app-[a-f0-9]{12}\.js)"/)[1];const js=readFileSync('dist'+path,'utf8');for(const m of js.matchAll(/['"]\.(\/(?:phase1|gif)-[a-f0-9]{12}\.js)['"]/g))assert(existsSync('dist'+m[1]));assert.match(js,/phase1-[a-f0-9]{12}\.js/);assert.match(js,/gif-[a-f0-9]{12}\.js/)});
