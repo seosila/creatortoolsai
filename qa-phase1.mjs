@@ -11,7 +11,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']});
 await mkdir('qa-downloads',{recursive:true});let checked=0;const failures=[];
 try{for(const lang of ['es','de']){
- const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});const page=await context.newPage();page.on('pageerror',e=>{failures.push(e.message);console.log('pageerror',e.message)});
+ const context=await browser.newContext({viewport:process.env.QA_DESKTOP?{width:1440,height:960}:{width:390,height:844},acceptDownloads:true});const page=await context.newPage();page.on('pageerror',e=>{failures.push(e.message);console.log('pageerror',e.message)});
  const prefix=lang==='es'?'/':'/de/';
  await page.goto(base+prefix);assert.equal(await page.locator('.toolcard').count(),20);await page.locator('#search').fill('PNG');assert((await page.locator('.toolcard:visible').count())>0);await page.locator('#search').fill('zzzzzz');assert.equal(await page.locator('.toolcard:visible').count(),0);
  await page.locator('#search').fill('');assert.equal(await page.locator('.toolcard:visible').count(),20);
@@ -33,4 +33,4 @@ try{for(const lang of ['es','de']){
  await navigate('svgpng');await page.locator('#workspace input[type=file]').setInputFiles({name:'bad.svg',mimeType:'image/svg+xml',buffer:Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>')});await page.locator('#workspace button').last().click();await page.waitForFunction(()=>document.querySelector('#workspace [role=status]').textContent.includes('Unsupported SVG element'));
  await context.close();
  }}finally{await browser.close();server.close()}
-assert.deepEqual(failures,[]);console.log('PASS',checked,'localized tools; 8 downloads; searches; mobile overflow; malicious SVG rejected');
+assert.deepEqual(failures,[]);console.log('PASS',checked,'localized tools; 8 downloads; searches; viewport overflow; malicious SVG rejected');
