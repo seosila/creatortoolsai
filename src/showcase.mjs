@@ -10,6 +10,11 @@ const mixDemo=(after)=>`<span class="palette-card ${after?'mixed':'mix-input'}">
 const asset=(name,kind='')=>`<span class="photo-frame ${kind}"><img src="/photos/${name}" alt="" width="480" height="360" loading="lazy" decoding="async"></span>`;
 const sizeLabel=(n)=>`<span class="size-label">${n} KB</span>`;
 const demos={
+ counter:()=>[text('Hola mundo / Hallo Welt'),text('2 · 2')],
+ pngjpg:()=>[file('PNG'),file('JPG')],
+ jpgpng:()=>[file('JPG'),file('PNG')],
+ imagepdf:()=>[file('JPG + PNG'),file('PDF')],
+ svgpng:()=>[file('SVG'),file('PNG')],
  invisible:()=>[bio(['Viajes','Fotos','Mi mundo']),bio(['Viajes','Fotos','Mi mundo'],true)],
  fonts:()=>[fontDemo(false,'es'),fontDemo(true,'es')],
  compress:()=>[asset('beach-original.jpg')+sizeLabel(86),asset('beach-compressed.jpg')+sizeLabel(21)],
@@ -42,6 +47,11 @@ const altDescriptions={
 const withAlt=(html,id,l,side)=>{const a=altDescriptions[id]?.[l==='es'?0:1][side];let i=0;return a?html.replace(/alt=""/g,()=>`alt="${a}${id==='gifmake'&&side===0?' '+(++i):''}"`):html};
 export function preview(id,l){let [a,b]=demos[id]();if(l==='de'&&id==='fonts'){a=fontDemo(false,l);b=fontDemo(true,l)}if(l==='de'&&id==='invisible'){a=bio(['Reisen','Fotos','Meine Welt']);b=bio(['Reisen','Fotos','Meine Welt'],true)}return `<div class="preview preview-${id}" aria-hidden="true"><div class="demo-side">${withAlt(a,id,l,0)}<small>${l==='es'?'Antes':'Vorher'}</small></div><span class="demo-arrow">→</span><div class="demo-side">${withAlt(b,id,l,1)}<small>${l==='es'?'Después':'Nachher'}</small></div></div>`;}
 export const uses={
+ counter:['Revisa la extensión de un texto para publicaciones y documentos.','Prüfe die Länge von Beiträgen und Dokumenten.'],
+ pngjpg:['Prepara fotos para servicios que requieren JPG.','Bereite Fotos für Dienste mit JPG-Anforderung vor.'],
+ jpgpng:['Guarda una imagen compatible con programas de diseño.','Speichere ein Bild für Grafikprogramme.'],
+ imagepdf:['Reúne fotos y documentos escaneados en un archivo.','Fasse Fotos und gescannte Dokumente in einer Datei zusammen.'],
+ svgpng:['Prepara logotipos y gráficos para aplicaciones que necesitan PNG.','Bereite Logos und Grafiken für Anwendungen mit PNG-Anforderung vor.'],
  invisible:['Separar líneas en biografías y textos cortos sin añadir símbolos visibles.','Zeilen in Biografien und kurzen Texten ohne sichtbare Symbole trennen.'],
  fonts:['Personaliza nombres, títulos y biografías de Instagram; conserva texto normal para facilitar la accesibilidad.','Gestalte Namen, Überschriften und Instagram-Biografien; nutze für barrierefreie Inhalte weiterhin normalen Text.'],
  compress:['Prepara fotos para blogs, tiendas y formularios con límites de tamaño.','Bereite Fotos für Blogs, Shops und Formulare mit Dateigrößenlimits vor.'],
