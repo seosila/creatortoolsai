@@ -39,3 +39,16 @@ test('SEO metadata, localized image descriptions, social preview and schemas on 
 });
 
 test('versioned application scripts exist and use versioned imports',()=>{const html=readFileSync('dist/index.html','utf8');const path=html.match(/<script type="module" src="(\/app-[a-f0-9]{12}\.js)"/)[1];const js=readFileSync('dist'+path,'utf8');for(const m of js.matchAll(/['"]\.(\/(?:phase1|gif)-[a-f0-9]{12}\.js)['"]/g))assert(existsSync('dist'+m[1]));assert.match(js,/phase1-[a-f0-9]{12}\.js/);assert.match(js,/gif-[a-f0-9]{12}\.js/)});
+
+test('search and accessible new visual demonstrations in both languages',()=>{
+ for(const root of ['dist/','dist/de/']){
+  const home=readFileSync(root+'index.html','utf8');
+  assert.match(home,/id="tool-search"/);assert.match(home,/id="search-feedback"/);assert.match(home,/id="tool-results"/);
+  for(const id of ['pngjpg','jpgpng','imagepdf','svgpng']){
+   const demo=home.match(new RegExp('class="preview preview-'+id+'"[^>]*>(.*?)</a>'))[1];
+   assert((demo.match(/<img /g)||[]).length>=2,id);
+   assert.match(demo,/alt="[^"]+"/);
+  }
+  assert.match(home,/class="counter-stat"/);
+ }
+});
