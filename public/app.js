@@ -12,7 +12,8 @@ if(search){
   const message=matches.length?matches.length+tr(matches.length===1?' herramienta encontrada':' herramientas encontradas',matches.length===1?' Werkzeug gefunden':' Werkzeuge gefunden'):tr('No se encontraron herramientas. Prueba PNG, GIF o texto.','Keine Werkzeuge gefunden. Versuche PNG, GIF oder Text.');
   feedback.textContent=status.textContent=message;
   if(entered&&matches.length){
-   matches.slice(0,5).forEach(card=>{const a=document.createElement('a');a.href=card.href;a.textContent=card.querySelector('h3').textContent;results.append(a)});
+   const score=card=>{const title=norm(card.querySelector('h3').textContent);return title===q?4:title.includes(q)?3:q.split(/\s+/).every(v=>title.includes(v))?2:norm(card.dataset.search).includes(q)?1:0};
+   [...matches].sort((a,b)=>score(b)-score(a)).slice(0,5).forEach(card=>{const a=document.createElement('a');a.href=card.href;a.textContent=card.querySelector('h3').textContent;results.append(a)});
    if(matches.length>5){const a=document.createElement('a');a.href='#tool-results';a.textContent=tr('Ver todos los resultados','Alle Ergebnisse anzeigen');results.append(a)}
   }
   return matches.length;
