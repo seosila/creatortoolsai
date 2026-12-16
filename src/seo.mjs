@@ -1,4 +1,5 @@
-const seo={
+import {newSeo} from './phase1-content.mjs';
+const seo={...newSeo,
  invisible:['Texto invisible para copiar y pegar gratis','Unsichtbares Zeichen zum Kopieren','Copia caracteres invisibles para separar líneas, crear espacios en biografías y dar formato a textos. Elige el tipo y la cantidad sin registrarte.','Kopiere unsichtbare Zeichen für Abstände, Instagram-Bios und Texte. Wähle Zeichentyp und Anzahl direkt im Browser – kostenlos und ohne Anmeldung.'],
  fonts:['Letras para Instagram: generador gratis','Instagram Schrift Generator kostenlos','Convierte tu texto en letras bonitas para Instagram, biografías y publicaciones. Copia estilos Unicode como cursiva o negrita sin registrarte.','Erstelle besondere Instagram-Schriften für Bios, Namen und Beiträge. Kopiere Unicode-Stile wie Schreibschrift oder Fettschrift direkt im Browser.'],
  compress:['Comprimir imagen JPG online gratis','Bilder online kostenlos komprimieren','Reduce el peso de tus imágenes con un control de calidad JPG y descarga el resultado. Compara los tamaños antes y después sin subir tus fotos.','Verkleinere die Dateigröße deiner Bilder mit einstellbarer JPG-Qualität. Vergleiche Original und Ergebnis direkt im Browser, ohne Upload.'],
@@ -17,13 +18,13 @@ const seo={
 };
 const groups={
  image:['Herramientas de imagen online gratis','Kostenlose Bildwerkzeuge online','Comprime, recorta, divide, redimensiona y pixela fotos o crea GIF con herramientas gratuitas. Edita imágenes en tu navegador sin registro.','Komprimiere, schneide, teile, skaliere und verpixele Bilder oder erstelle GIFs. Kostenlose Bildwerkzeuge direkt im Browser ohne Anmeldung.'],
- text:['Herramientas de texto y fuentes gratis','Kostenlose Text- und Schriftwerkzeuge','Copia caracteres invisibles y genera letras Unicode para Instagram, biografías y publicaciones. Personaliza tus textos sin instalar programas.','Kopiere unsichtbare Zeichen und erstelle Unicode-Schriftstile für Instagram, Bios und Beiträge. Gestalte Texte kostenlos ohne Installation.'],
- convert:['Convertidores de imágenes online gratis','Kostenlose Online-Bildkonverter','Convierte imágenes WebP a JPG o PNG y fotos HEIC a JPG. Elige el formato que necesitas y descarga el resultado sin subir tus fotos.','Konvertiere WebP in JPG oder PNG und HEIC-Fotos in JPG. Wandle Bildformate kostenlos direkt im Browser um und lade das Ergebnis herunter.'],
+ text:['Herramientas de texto y fuentes gratis','Kostenlose Text- und Schriftwerkzeuge','Cuenta palabras, copia caracteres invisibles y genera letras Unicode para Instagram, biografías y publicaciones. Personaliza tus textos sin instalar programas.','Zähle Wörter, kopiere unsichtbare Zeichen und erstelle Unicode-Schriftstile für Instagram, Bios und Beiträge. Gestalte Texte kostenlos ohne Installation.'],
+ convert:['Convertidores de imágenes online gratis','Kostenlose Online-Bildkonverter','Convierte PNG, JPG, WebP, HEIC y SVG, o combina imágenes en PDF. Elige el formato que necesitas y descarga el resultado sin subir tus fotos.','Konvertiere PNG, JPG, WebP, HEIC und SVG oder kombiniere Bilder in PDF. Wandle Bildformate kostenlos direkt im Browser um und lade das Ergebnis herunter.'],
  color:['Herramientas de colores online gratis','Kostenlose Farbwerkzeuge online','Convierte RGB a HEX, mezcla dos colores y copia el código del resultado. Encuentra tonos para tus diseños, proyectos web y publicaciones.','Rechne RGB in HEX um, mische zwei Farben und kopiere den Farbcode. Finde passende Farbtöne für deine Designs, Websites und Beiträge.']
 };
 export const homeMeta={
- es:['Herramientas online gratis para creadores','Edita imágenes, crea GIF, convierte WebP y HEIC, genera letras para Instagram y mezcla colores con 15 herramientas online gratis. Sin registro.'],
- de:['Kostenlose Online-Tools für Bilder & Text','Bearbeite Bilder, erstelle GIFs, konvertiere WebP und HEIC, gestalte Instagram-Schriften und mische Farben. 15 kostenlose Tools ohne Anmeldung.']
+ es:['Herramientas online gratis para creadores','Edita imágenes, crea GIF, convierte WebP y HEIC, genera letras para Instagram y mezcla colores con 20 herramientas online gratis. Sin registro.'],
+ de:['Kostenlose Online-Tools für Bilder & Text','Bearbeite Bilder, erstelle GIFs, konvertiere WebP und HEIC, gestalte Instagram-Schriften und mische Farben. 20 kostenlose Tools ohne Anmeldung.']
 };
 export const toolMeta=(id,l)=>[seo[id][l==='es'?0:1],seo[id][l==='es'?2:3]];
 export const categoryMeta=(id,l)=>[groups[id][l==='es'?0:1],groups[id][l==='es'?2:3]];
