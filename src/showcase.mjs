@@ -10,11 +10,11 @@ const mixDemo=(after)=>`<span class="palette-card ${after?'mixed':'mix-input'}">
 const asset=(name,kind='')=>`<span class="photo-frame ${kind}"><img src="/photos/${name}" alt="" width="480" height="360" loading="lazy" decoding="async"></span>`;
 const sizeLabel=(n)=>`<span class="size-label">${n} KB</span>`;
 const demos={
- counter:()=>[text('Hola mundo / Hallo Welt'),text('2 · 2')],
- pngjpg:()=>[file('PNG'),file('JPG')],
- jpgpng:()=>[file('JPG'),file('PNG')],
- imagepdf:()=>[file('JPG + PNG'),file('PDF')],
- svgpng:()=>[file('SVG'),file('PNG')],
+ counter:l=>[textPanel(l==='es'?'Hola mundo.':'Hallo Welt.'),textPanel('<span class="counter-stat"><b>2</b> '+(l==='es'?'palabras':'Wörter')+'</span><span class="counter-stat"><b>11</b> '+(l==='es'?'caracteres':'Zeichen')+'</span>')],
+ pngjpg:()=>[asset('example-png-source.webp','transparent-example')+file('PNG'),asset('example-png-jpg.webp')+file('JPG')],
+ jpgpng:()=>[asset('example-jpg-source.webp')+file('JPG'),asset('example-jpg-png.webp')+file('PNG')],
+ imagepdf:()=>['<span class="frame-stack pdf-input-stack">'+asset('example-pdf-one.webp')+asset('example-pdf-two.webp')+'</span>'+file('JPG + JPG'),asset('example-pdf-pages.webp','pdf-pages')+file('PDF · 2')],
+ svgpng:()=>[asset('example-vector.svg','transparent-example vector-example')+file('SVG'),asset('example-vector.webp','transparent-example vector-example')+file('PNG')],
  invisible:()=>[bio(['Viajes','Fotos','Mi mundo']),bio(['Viajes','Fotos','Mi mundo'],true)],
  fonts:()=>[fontDemo(false,'es'),fontDemo(true,'es')],
  compress:()=>[asset('beach-original.jpg')+sizeLabel(86),asset('beach-compressed.jpg')+sizeLabel(21)],
@@ -32,6 +32,11 @@ const demos={
  gifcompress:()=>[photo('dog')+file('GIF 800px'),photo('dog','smaller')+file('GIF 400px')]
 };
 const altDescriptions={
+ pngjpg:[['Retrato circular PNG con fondo transparente','El mismo retrato convertido a JPG con fondo blanco'],['Rundes PNG-Porträt mit transparentem Hintergrund','Dasselbe Porträt als JPG mit weißem Hintergrund']],
+ jpgpng:[['Fotografía de tazas de colores en formato JPG','La misma fotografía convertida a PNG'],['Foto bunter Tassen im JPG-Format','Dasselbe Foto als PNG']],
+ imagepdf:[[['Foto de un perro para la primera página del PDF','Foto de una playa para la segunda página del PDF'],'Vista previa de las dos páginas del PDF generado'],[['Hundefoto für die erste PDF-Seite','Strandfoto für die zweite PDF-Seite'],'Vorschau der beiden Seiten der erstellten PDF-Datei']],
+ svgpng:[['Ilustración vectorial SVG de un paisaje geométrico','El mismo paisaje convertido en una imagen PNG de píxeles'],['SVG-Vektorillustration einer geometrischen Landschaft','Dieselbe Landschaft als gerastertes PNG-Bild']],
+
  compress:[['Foto de una playa antes de comprimir: 86 KB','Foto de la misma playa comprimida a 21 KB'],['Strandfoto vor der Komprimierung: 86 KB','Dasselbe Strandfoto komprimiert auf 21 KB']],
  resize:[['Foto de un perro, ejemplo de tamaño original','Foto de un perro con dimensiones reducidas'],['Hundefoto in der beispielhaften Originalgröße','Hundefoto mit verkleinerten Abmessungen']],
  crop:[['Foto de una playa con el área de recorte marcada','Foto de la playa con el encuadre recortado'],['Strandfoto mit markiertem Zuschneidebereich','Strandfoto mit zugeschnittenem Bildausschnitt']],
@@ -44,8 +49,8 @@ const altDescriptions={
  gifmake:[['Fotograma de un perro para la animación','Animación GIF de un perro con efecto de zoom'],['Einzelbild eines Hundes für die Animation','GIF-Animation eines Hundes mit Zoom-Effekt']],
  gifcompress:[['GIF de un perro antes de reducir las dimensiones','Ejemplo de un GIF de perro con dimensiones reducidas'],['Hunde-GIF vor dem Verkleinern der Abmessungen','Beispiel eines Hunde-GIFs mit kleineren Abmessungen']]
 };
-const withAlt=(html,id,l,side)=>{const a=altDescriptions[id]?.[l==='es'?0:1][side];let i=0;return a?html.replace(/alt=""/g,()=>`alt="${a}${id==='gifmake'&&side===0?' '+(++i):''}"`):html};
-export function preview(id,l){let [a,b]=demos[id]();if(l==='de'&&id==='fonts'){a=fontDemo(false,l);b=fontDemo(true,l)}if(l==='de'&&id==='invisible'){a=bio(['Reisen','Fotos','Meine Welt']);b=bio(['Reisen','Fotos','Meine Welt'],true)}return `<div class="preview preview-${id}" aria-hidden="true"><div class="demo-side">${withAlt(a,id,l,0)}<small>${l==='es'?'Antes':'Vorher'}</small></div><span class="demo-arrow">→</span><div class="demo-side">${withAlt(b,id,l,1)}<small>${l==='es'?'Después':'Nachher'}</small></div></div>`;}
+const withAlt=(html,id,l,side)=>{const a=altDescriptions[id]?.[l==='es'?0:1][side];let i=0;return a?html.replace(/alt=""/g,()=>`alt="${Array.isArray(a)?a[i++]:a}${id==='gifmake'&&side===0?' '+(++i):''}"`):html};
+export function preview(id,l,decorative=true){let [a,b]=demos[id](l);if(l==='de'&&id==='fonts'){a=fontDemo(false,l);b=fontDemo(true,l)}if(l==='de'&&id==='invisible'){a=bio(['Reisen','Fotos','Meine Welt']);b=bio(['Reisen','Fotos','Meine Welt'],true)}return `<div class="preview preview-${id}" ${decorative?'aria-hidden="true"':''}><div class="demo-side">${withAlt(a,id,l,0)}<small>${l==='es'?'Antes':'Vorher'}</small></div><span class="demo-arrow">→</span><div class="demo-side">${withAlt(b,id,l,1)}<small>${l==='es'?'Después':'Nachher'}</small></div></div>`;}
 export const uses={
  counter:['Revisa la extensión de un texto para publicaciones y documentos.','Prüfe die Länge von Beiträgen und Dokumenten.'],
  pngjpg:['Prepara fotos para servicios que requieren JPG.','Bereite Fotos für Dienste mit JPG-Anforderung vor.'],

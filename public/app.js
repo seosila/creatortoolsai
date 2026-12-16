@@ -1,6 +1,28 @@
 import {encodeGif} from './gif.js';
 const de=document.documentElement.lang==='de',tr=(es,ger)=>de?ger:es;
-const search=document.querySelector('#search');if(search)search.addEventListener('input',()=>{const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');const q=norm(search.value.trim());let count=0;document.querySelectorAll('[data-search]').forEach(x=>{x.hidden=!q.split(/\s+/).every(v=>norm(x.dataset.search).includes(v));if(!x.hidden)count++});document.querySelectorAll('.catalog-group').forEach(x=>x.hidden=![...x.querySelectorAll('[data-search]')].some(c=>!c.hidden));const status=document.querySelector('#search-status');if(status){status.hidden=!q;status.textContent=count?count+tr(' herramientas encontradas',' Werkzeuge gefunden'):tr('No se encontraron herramientas.','Keine Werkzeuge gefunden.')}});
+const search=document.querySelector('#search');
+if(search){
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const cards=[...document.querySelectorAll('#tool-results [data-search]')],feedback=document.querySelector('#search-feedback'),results=document.querySelector('#search-links'),status=document.querySelector('#search-status'),catalog=document.querySelector('#tool-results');
+ function filter(){
+  const q=norm(search.value),entered=search.value.trim(),matches=cards.filter(x=>q?q.split(/\s+/).every(v=>norm(x.dataset.search).includes(v)):!entered);
+  cards.forEach(x=>x.hidden=!matches.includes(x));
+  document.querySelectorAll('.catalog-group').forEach(x=>x.hidden=![...x.querySelectorAll('[data-search]')].some(c=>!c.hidden));
+  feedback.hidden=status.hidden=!entered;results.replaceChildren();results.hidden=!entered||!matches.length;
+  const message=matches.length?matches.length+tr(matches.length===1?' herramienta encontrada':' herramientas encontradas',matches.length===1?' Werkzeug gefunden':' Werkzeuge gefunden'):tr('No se encontraron herramientas. Prueba PNG, GIF o texto.','Keine Werkzeuge gefunden. Versuche PNG, GIF oder Text.');
+  feedback.textContent=status.textContent=message;
+  if(entered&&matches.length){
+   const score=card=>{const title=norm(card.querySelector('h3').textContent);return title===q?4:title.includes(q)?3:q.split(/\s+/).every(v=>title.includes(v))?2:norm(card.dataset.search).includes(q)?1:0};
+   [...matches].sort((a,b)=>score(b)-score(a)).slice(0,5).forEach(card=>{const a=document.createElement('a');a.href=card.href;a.textContent=card.querySelector('h3').textContent;results.append(a)});
+   if(matches.length>5){const a=document.createElement('a');a.href='#tool-results';a.textContent=tr('Ver todos los resultados','Alle Ergebnisse anzeigen');results.append(a)}
+  }
+  return matches.length;
+ }
+ search.addEventListener('input',filter);
+ document.querySelector('#tool-search').addEventListener('submit',e=>{e.preventDefault();if(filter()&&search.value.trim()){catalog.focus({preventScroll:true});catalog.scrollIntoView({block:'start'})}else search.focus()});
+ document.querySelector('.header-search')?.addEventListener('click',()=>search.focus({preventScroll:true}));
+ if(search.value)filter();
+}
 const w=document.querySelector('#workspace');
 if(w){const t=w.dataset.tool;
 const el=(tag,props={},parent=w)=>{const e=document.createElement(tag);Object.assign(e,props);parent.append(e);return e;};
