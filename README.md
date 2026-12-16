@@ -12,7 +12,7 @@
 
 ## About
 
-CreatorToolsAI is a free bilingual toolkit for content creators, designers, social media users, online shops and anyone who needs quick image, text or colour utilities. The 15 tools run in the browser, without an account or media-file uploads to a server.
+CreatorToolsAI is a free bilingual toolkit for content creators, designers, social media users, online shops and anyone who needs quick image, text or colour utilities. The 20 tools run in the browser, without an account or media-file uploads to a server.
 
 The Spanish version is the default website; the German version shares the same functionality and design under `/de/`.
 
@@ -26,9 +26,11 @@ The Spanish version is the default website; the German version shares the same f
 | File conversion | [WebP to JPG](https://creatortoolsai.com/webp-a-jpg/), [HEIC to JPG](https://creatortoolsai.com/heic-a-jpg/), [WebP to PNG](https://creatortoolsai.com/webp-a-png/) |
 | Colour utilities | [RGB to HEX](https://creatortoolsai.com/rgb-a-hex/), [Mix colours](https://creatortoolsai.com/mezclar-colores/) |
 
+New: Word & Character Counter, PNG to JPG, JPG to PNG, Image to PDF, SVG to PNG (compatible static SVGs). All five execute locally.
+
 ## Highlights
 
-- 15 free tools in Spanish and German, across four site categories.
+- 20 free tools in Spanish and German, across four site categories.
 - Original before/after photographic examples, responsive layouts and practical instructions.
 - Browser-side image editing, GIF encoding and colour calculations.
 - GIF compression requires compatible browser decoding; HEIC conversion uses the local `heic-to` decoder.
@@ -49,7 +51,7 @@ npm test
 npx --yes serve dist
 ```
 
-The build produces 50 bilingual pages in `dist/`. Use the address printed by the local static server to preview. A network connection is required to install dependencies; tool media processing itself is local.
+The build produces 60 bilingual pages in `dist/`. Use the address printed by the local static server to preview. A network connection is required to install dependencies; tool media processing itself is local.
 
 ## Project structure
 

@@ -5,9 +5,9 @@ import {execFileSync} from 'node:child_process';
 import {encodeGif} from '../public/gif.js';
 execFileSync(process.execPath,['src/build.mjs']);
 const pages=readdirSync('dist',{recursive:true}).filter(x=>x.endsWith('index.html'));
-test('all pages have unique canonical links and existing internal destinations',()=>{const urls=new Set();for(const p of pages){const s=readFileSync('dist/'+p,'utf8');const url=s.match(/rel="canonical" href="([^"]+)"/)[1];assert(!urls.has(url));urls.add(url);for(const [,link] of s.matchAll(/href="(\/[^"]*)"/g))assert(existsSync('dist'+link),link);assert.match(s,/hreflang="es"/);assert.match(s,/hreflang="de"/)}assert.equal(pages.length,50)});
+test('all pages have unique canonical links and existing internal destinations',()=>{const urls=new Set();for(const p of pages){const s=readFileSync('dist/'+p,'utf8');const url=s.match(/rel="canonical" href="([^"]+)"/)[1];assert(!urls.has(url));urls.add(url);for(const [,link] of s.matchAll(/href="(\/[^"]*)"/g))assert(existsSync('dist'+link.split('#')[0]),link);assert.match(s,/hreflang="es"/);assert.match(s,/hreflang="de"/)}assert.equal(pages.length,60)});
 test('GIF encoder produces GIF89a and rejects invalid frames',()=>{const data=encodeGif(2,2,[new Uint8Array(16).fill(255)]);assert.equal(Buffer.from(data.slice(0,6)).toString(),'GIF89a');assert.equal(data.at(-1),59);assert.throws(()=>encodeGif(2,2,[new Uint8Array(1)]))});
-test('all 50 pages have reciprocal hreflang, correct canonical and sitemap coverage',()=>{
+test('all 60 pages have reciprocal hreflang, correct canonical and sitemap coverage',()=>{
  const map=new Map(pages.map(p=>{const s=readFileSync('dist/'+p,'utf8');return [s.match(/rel="canonical" href="([^"]+)"/)[1],s]}));
  for(const [url,s] of map){
   const lang=s.match(/<html lang="(es|de)"/)[1];
@@ -17,7 +17,7 @@ test('all 50 pages have reciprocal hreflang, correct canonical and sitemap cover
   assert(readFileSync('dist/sitemap-'+lang+'.xml','utf8').includes('<loc>'+url+'</loc>'));
  }
  for(const [l,p] of [['es','dist/index.html'],['de','dist/de/index.html']]){
- const s=readFileSync(p,'utf8');assert.equal((s.match(/class="toolcard"/g)||[]).length,15);assert.equal((s.match(/class="free-badge"/g)||[]).length,15);assert.match(s,/class="platforms"/);
+ const s=readFileSync(p,'utf8');assert.equal((s.match(/class="toolcard"/g)||[]).length,20);assert.equal((s.match(/class="free-badge"/g)||[]).length,20);assert.match(s,/class="platforms"/);
  }
 });
 test('SEO metadata, localized image descriptions, social preview and schemas on all indexable pages',()=>{
@@ -32,7 +32,7 @@ test('SEO metadata, localized image descriptions, social preview and schemas on 
   const schema=JSON.parse(s.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
   const nodes=schema['@graph'];assert(nodes.some(n=>n['@type']==='WebSite'));
   if(s.includes('data-tool=')){assert(nodes.some(n=>n['@type']==='WebApplication'&&n.offers.price===0));assert(nodes.some(n=>n['@type']==='BreadcrumbList'));}
-  if(p==='index.html'||p==='de/index.html'){assert(nodes.some(n=>n['@type']==='ItemList'&&n.numberOfItems===15));}
+  if(p==='index.html'||p==='de/index.html'){assert(nodes.some(n=>n['@type']==='ItemList'&&n.numberOfItems===20));}
  }
  assert(existsSync('dist/photos/social-preview.jpg'));
  for(const path of ['dist/404.html','dist/de/404.html']){assert.match(readFileSync(path,'utf8'),/name="robots" content="noindex"/);}

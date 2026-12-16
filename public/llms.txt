@@ -6,7 +6,7 @@ Tools are designed for creators, social media users and designers. Use the indiv
 
 ## Español
 
-- [Herramientas creativas gratis y online.](https://creatortoolsai.com/): Edita imágenes, crea GIF, convierte WebP y HEIC, genera letras para Instagram y mezcla colores con 15 herramientas online gratis. Sin registro.
+- [Herramientas creativas gratis y online.](https://creatortoolsai.com/): Edita imágenes, crea GIF, convierte WebP y HEIC, genera letras para Instagram y mezcla colores con 20 herramientas online gratis. Sin registro.
 - [Imágenes](https://creatortoolsai.com/herramientas-de-imagen/): Comprime, recorta, divide, redimensiona y pixela fotos o crea GIF con herramientas gratuitas. Edita imágenes en tu navegador sin registro.
 - [Texto y fuentes](https://creatortoolsai.com/herramientas-de-texto/): Copia caracteres invisibles y genera letras Unicode para Instagram, biografías y publicaciones. Personaliza tus textos sin instalar programas.
 - [Convertidores](https://creatortoolsai.com/convertidores/): Convierte imágenes WebP a JPG o PNG y fotos HEIC a JPG. Elige el formato que necesitas y descarga el resultado sin subir tus fotos.
@@ -30,7 +30,7 @@ Tools are designed for creators, social media users and designers. Use the indiv
 
 ## Deutsch
 
-- [Kostenlose Online-Tools für kreative Projekte.](https://creatortoolsai.com/de/): Bearbeite Bilder, erstelle GIFs, konvertiere WebP und HEIC, gestalte Instagram-Schriften und mische Farben. 15 kostenlose Tools ohne Anmeldung.
+- [Kostenlose Online-Tools für kreative Projekte.](https://creatortoolsai.com/de/): Bearbeite Bilder, erstelle GIFs, konvertiere WebP und HEIC, gestalte Instagram-Schriften und mische Farben. 20 kostenlose Tools ohne Anmeldung.
 - [Bildwerkzeuge](https://creatortoolsai.com/de/bildwerkzeuge/): Komprimiere, schneide, teile, skaliere und verpixele Bilder oder erstelle GIFs. Kostenlose Bildwerkzeuge direkt im Browser ohne Anmeldung.
 - [Text und Schrift](https://creatortoolsai.com/de/textwerkzeuge/): Kopiere unsichtbare Zeichen und erstelle Unicode-Schriftstile für Instagram, Bios und Beiträge. Gestalte Texte kostenlos ohne Installation.
 - [Konverter](https://creatortoolsai.com/de/konverter/): Konvertiere WebP in JPG oder PNG und HEIC-Fotos in JPG. Wandle Bildformate kostenlos direkt im Browser um und lade das Ergebnis herunter.
@@ -51,3 +51,10 @@ Tools are designed for creators, social media users and designers. Use the indiv
 - [HEIC in JPG](https://creatortoolsai.com/de/heic-in-jpg/): Wandle iPhone-Fotos im HEIC- oder HEIF-Format in JPG um. Stelle die Qualität ein und lade kompatible Bilder direkt im Browser herunter.
 - [WebP in PNG](https://creatortoolsai.com/de/webp-in-png/): Wandle WebP in PNG um und erhalte die Transparenz des konvertierten Einzelbilds. Lade die Datei direkt im Browser kostenlos herunter.
 - [Über CreatorToolsAI](https://creatortoolsai.com/de/ueber-uns/): Kostenlose Werkzeuge für den kreativen Alltag.
+
+## New tools / Nuevas herramientas / Neue Werkzeuge
+- [Word and character counter (ES)](https://creatortoolsai.com/contador-de-palabras/) · [Word and character counter (DE)](https://creatortoolsai.com/de/woerter-zaehlen/)
+- [PNG to JPG (ES)](https://creatortoolsai.com/png-a-jpg/) · [PNG to JPG (DE)](https://creatortoolsai.com/de/png-in-jpg/)
+- [JPG to PNG (ES)](https://creatortoolsai.com/jpg-a-png/) · [JPG to PNG (DE)](https://creatortoolsai.com/de/jpg-in-png/)
+- [Image to PDF (ES)](https://creatortoolsai.com/imagen-a-pdf/) · [Image to PDF (DE)](https://creatortoolsai.com/de/bild-in-pdf/)
+- [SVG to PNG (ES)](https://creatortoolsai.com/svg-a-png/) · [SVG to PNG (DE)](https://creatortoolsai.com/de/svg-in-png/)

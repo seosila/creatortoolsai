@@ -1,4 +1,5 @@
-export const guidance={
+import {newGuidance} from './phase1-content.mjs';
+export const guidance={...newGuidance,
 invisible:['Elige el tipo de espacio y la cantidad. Pega el resultado donde necesites separar líneas; algunas aplicaciones eliminan caracteres invisibles.','Wähle Zeichenart und Anzahl. Füge das Ergebnis ein, um Abstände zu gestalten; manche Apps entfernen unsichtbare Zeichen.'],
 fonts:['Escribe tu nombre o una frase y copia la variante que prefieras. Los estilos son caracteres Unicode, no fuentes instalables; algunos caracteres acentuados no tienen equivalente.','Gib einen Namen oder Satz ein und kopiere die gewünschte Variante. Die Stile bestehen aus Unicode-Zeichen, nicht installierbaren Schriftarten; nicht alle Umlaute lassen sich ersetzen.'],
 compress:['Carga una imagen y ajusta la calidad JPG. Una calidad menor suele reducir los bytes, pero puede introducir artefactos; el fondo transparente se convierte en blanco.','Lade ein Bild hoch und passe die JPG-Qualität an. Eine geringere Qualität spart oft Bytes, kann aber Artefakte erzeugen; Transparenz wird weiß.'],
